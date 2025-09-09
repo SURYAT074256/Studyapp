@@ -1,0 +1,84 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+{% block hero %}
+<div class="hero-section text-center">
+    <div class="container">
+        <img src="{% static 'images/study-logo.png' %}" alt="Study Portal Logo" class="mb-4 main-logo">
+        <h1 class="display-4">Welcome to Study Dashboard</h1>
+        <p class="lead mb-4">Your all-in-one learning companion</p>
+        <p class="lead mb-4"><u1>Professor:Ausif Mohammad</u1></p>
+        <p class="lead mb-4"><u>By</u></p>
+        <p class="lead mb-4">Surya Teja Vemuri</p>
+        <p class="lead mb-4">Ratna Malika Purama</p>
+    </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="text-center mb-5">
+    <img src="{% static 'images/logo.png' %}" alt="Logo" class="img-fluid mb-3 secondary-logo">
+    <h2 class="mb-4">Study Tools</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card study-card">
+            <img src="{% static 'images/notes.jpg' %}" class="card-img-top" alt="Notes">
+            <div class="card-body">
+                <h5 class="card-title">Notes</h5>
+                <p class="card-text">Organize and manage your study notes efficiently</p>
+                <a href="{% url 'notes' %}" class="btn btn-primary">View Notes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card study-card">
+            <img src="{% static 'images/homework.jpg' %}" class="card-img-top" alt="Homework">
+            <div class="card-body">
+                <h5 class="card-title">Homework</h5>
+                <p class="card-text">Track assignments and deadlines</p>
+                <a href="{% url 'homework' %}" class="btn btn-primary">View Homework</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card study-card">
+            <img src="{% static 'images/todo.jpg' %}" class="card-img-top" alt="Todo">
+            <div class="card-body">
+                <h5 class="card-title">Todo</h5>
+                <p class="card-text">Manage tasks and stay organized</p>
+                <a href="{% url 'todo' %}" class="btn btn-primary">View Todo</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card study-card">
+            <img src="{% static 'images/dictionary.jpg' %}" class="card-img-top" alt="Dictionary">
+            <div class="card-body">
+                <h5 class="card-title">Dictionary</h5>
+                <p class="card-text">Look up word definitions instantly</p>
+                <a href="{% url 'dictionary' %}" class="btn btn-primary">Open Dictionary</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card study-card">
+            <img src="{% static 'images/wikipedia.jpg' %}" class="card-img-top" alt="Wikipedia">
+            <div class="card-body">
+                <h5 class="card-title">Wikipedia</h5>
+                <p class="card-text">Search and explore Wikipedia articles</p>
+                <a href="{% url 'wikipedia' %}" class="btn btn-primary">Search Wikipedia</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card study-card">
+            <img src="{% static 'images/youtube.jpg' %}" class="card-img-top" alt="YouTube">
+            <div class="card-body">
+                <h5 class="card-title">YouTube</h5>
+                <p class="card-text">Find educational videos</p>
+                <a href="{% url 'youtube' %}" class="btn btn-primary">Search YouTube</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

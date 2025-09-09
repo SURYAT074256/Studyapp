@@ -1,0 +1,53 @@
+{% extends 'dashboard/base.html' %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="text-center">YouTube Search</h2>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="input-group mb-3">
+                            <input type="text" name="search_query" class="form-control" placeholder="Search YouTube...">
+                            <button type="submit" class="btn btn-danger">Search</button>
+                        </div>
+                    </form>
+
+                    {% if error %}
+                        <div class="alert alert-danger mt-3">{{ error }}</div>
+                    {% endif %}
+
+                    {% if results %}
+                        <div class="mt-4">
+                            {% for video in results %}
+                                <div class="card mb-3">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <img src="{{ video.thumbnail }}" class="img-fluid" alt="{{ video.title }}">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ video.title }}</h5>
+                                                <p class="card-text">
+                                                    <small class="text-muted">
+                                                        Channel: {{ video.channel }}<br>
+                                                        Duration: {{ video.duration }}<br>
+                                                        Views: {{ video.views }}<br>
+                                                        Published: {{ video.published }}
+                                                    </small>
+                                                </p>
+                                                <a href="{{ video.link }}" class="btn btn-danger" target="_blank">Watch on YouTube</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

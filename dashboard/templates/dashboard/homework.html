@@ -1,0 +1,29 @@
+homework.html:
+{% extends 'dashboard/base.html' %}
+{% block content %}
+<div class="row">
+   <div class="col-md-8">
+       <h2>Homework</h2>
+       {% for hw in homeworks %}
+       <div class="card mb-3">
+           <div class="card-body">
+               <h5>{{ hw.subject }}: {{ hw.title }}</h5>
+               <p>{{ hw.description }}</p>
+               <p>Due: {{ hw.due }}</p>
+               <p>Status: {{ hw.is_finished|yesno:"Completed,Pending" }}</p>
+               <a href="{% url 'update-homework' hw.id %}" class="btn btn-info btn-sm">Toggle Status</a>
+               <a href="{% url 'delete-homework' hw.id %}" class="btn btn-danger btn-sm">Delete</a>
+           </div>
+       </div>
+       {% endfor %}
+   </div>
+   <div class="col-md-4">
+       <h3>Add Homework</h3>
+       <form method="POST">
+           {% csrf_token %}
+           {{ form.as_p }}
+           <button type="submit" class="btn btn-primary">Add Homework</button>
+       </form>
+   </div>
+</div>
+{% endblock %}
